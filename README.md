@@ -56,7 +56,7 @@ How the camera moves, as Deforum schedules (`frame:(value)`, `t` is the frame nu
 
 ![Ideogram Deforum Settings](docs/node_settings.jpg)
 
-The rest: `steps`, prompt `travel` and `travel_strength`, `noise_schedule`, `color_amount`, contrast and sharpening, `loop` (frames at the end that lead back to the first picture, for a seamless loop), `seed_behavior`, colour coherence and palettes, and the motion video's flow method. Only fields changed from their defaults are passed on. Settings nodes chain, and `flight_file` takes a whole pasted ideogram-deforum or Deforum flight file underneath them.
+The rest: `steps`, prompt `travel` and `travel_strength`, `noise_schedule`, `color_amount`, contrast and sharpening, `seed_behavior`, colour coherence and palettes, and the motion video's flow method. Only fields changed from their defaults are passed on. Settings nodes chain, and `flight_file` takes a whole pasted ideogram-deforum or Deforum flight file underneath them.
 
 Every setting is described in [ideogram-deforum's README](https://github.com/SyntaxDiffusion/ideogram-deforum#settings).
 
@@ -68,11 +68,11 @@ A black-and-white mask loop drives the motion, camera off, cadence 4 with optica
 
 ![Mask loop workflow](docs/workflow_mask_loop.jpg)
 
-A camera flight that loops seamlessly back to its first frame:
+A camera flight forward with a gentle roll, from a rainforest into a crystal cave:
 
 ![Camera workflow](docs/workflow_camera.jpg)
 
-Both are in `workflows/`: drag `mask_loop.json` or `camera_seamless_loop.json` onto ComfyUI. In the mask loop one, point Load Video (Path) at a loop of your own.
+Both are in `workflows/`: drag `mask_loop.json` or `camera_flight.json` onto ComfyUI. In the mask loop one, point Load Video (Path) at a loop of your own.
 
 ## How it works
 
