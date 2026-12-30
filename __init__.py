@@ -1,12 +1,12 @@
 """ComfyUI-Ideogram_Deforum: SyntaxDiffusion's ideogram-deforum as a ComfyUI node."""
 from comfy_api.latest import ComfyExtension, io
 
-from .nodes import IdeogramDeforumFlight
+from .nodes import IdeogramDeforumFlight, IdeogramDeforumCamera, IdeogramDeforumSettings
 
 
 class IdeogramDeforumExtension(ComfyExtension):
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [IdeogramDeforumFlight]
+        return [IdeogramDeforumFlight, IdeogramDeforumCamera, IdeogramDeforumSettings]
 
 
 async def comfy_entrypoint() -> ComfyExtension:

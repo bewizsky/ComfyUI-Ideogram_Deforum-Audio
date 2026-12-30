@@ -22,7 +22,7 @@
  "4": {
   "class_type": "VHS_LoadVideoPath",
   "inputs": {
-   "video": "//nostromo.local/nostromo/Movies/Renders/Masks/Constant/reverse_whirlpool-01-0000-0280.mp4",
+   "video": "C:/path/to/your/reverse_whirlpool-01-0000-0280.mp4",
    "force_rate": 0,
    "custom_width": 0,
    "custom_height": 0,
@@ -51,20 +51,19 @@
    "width": 576,
    "height": 1024,
    "seed": 11,
-   "animation_mode": "3D",
-   "translation_z": "0:(6)",
-   "rotation_3d_z": "0:(0)",
    "strength_schedule": "0:(0.585)",
    "diffusion_cadence": 4,
    "optical_flow_cadence": "DIS Medium",
-   "steps": 12,
    "fps": 24.0,
    "motion_video": [
     "4",
     0
    ],
    "camera_off_with_video": true,
-   "settings": "{\"travel\": 30, \"color_amount\": 0.7}"
+   "settings": [
+    "8",
+    0
+   ]
   }
  },
  "6": {
@@ -90,6 +89,16 @@
    "filename_prefix": "ideogram_deforum/node_test",
    "format": "auto",
    "codec": "auto"
+  }
+ },
+ "8": {
+  "class_type": "IdeogramDeforumSettings",
+  "_meta": {
+   "title": "Ideogram Deforum Settings"
+  },
+  "inputs": {
+   "travel": 30,
+   "color_amount": "0:(0.7)"
   }
  }
 }

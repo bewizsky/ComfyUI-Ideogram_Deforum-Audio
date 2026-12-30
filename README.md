@@ -23,7 +23,13 @@ Models, as for any Ideogram 4.6 workflow:
 | Load CLIP, type `ideogram4` | Qwen3-VL 8B text encoder |
 | Load VAE | `flux2-vae` |
 
-## The node
+## The nodes
+
+Three nodes. Only the Flight node is needed; the Camera and Settings nodes plug into it when you want more control.
+
+### Ideogram Deforum Flight
+
+![Ideogram Deforum Flight](docs/node_flight.jpg)
 
 Connect model, clip and vae, write the prompts, and send `frames` and `fps` to Create Video → Save Video.
 
@@ -31,18 +37,42 @@ Connect model, clip and vae, write the prompts, and send `frames` and `fps` to C
 |---|---|
 | `prompts` | one `frame: prompt` per line. The frame is where a prompt has fully arrived; it starts to come in 36 frames earlier (`travel`) |
 | `frames`, `width`, `height`, `seed`, `fps` | the film |
-| `animation_mode` | `3D` flies through the picture's depth, `2D` moves it like a sheet of paper |
-| `translation_z`, `rotation_3d_z` | forward speed and roll, as Deforum schedules: `0:(6)`, `0:(0.4*cos(t/60))` |
 | `strength_schedule` | how much of the last frame survives each repaint |
 | `diffusion_cadence` | paint every Nth frame, move the ones in between |
 | `optical_flow_cadence` | the frames in between slide along the optical flow instead of crossing over. Cadence 4 with `DIS Medium` is smooth and paints a quarter of the frames |
-| `motion_video` (optional) | hybrid motion: the picture moves the way this video's content moves. Black-and-white mask loops with big shapes drive it well. With `camera_off_with_video` only the video moves it |
+| `motion_video` (optional) | hybrid motion: the picture moves the way this video's content moves. Black-and-white mask loops with big shapes drive it well |
+| `camera_off_with_video` | with a motion video, ignore the camera so only the video moves the picture |
 | `first_image` (optional) | start from your own picture |
-| `settings` (advanced) | any other setting as JSON, or a whole ideogram-deforum flight file: `{"travel": 50, "steer": "0:(1)", "loop": 60}` |
+| `camera` (optional) | from a Camera node. Without one: a 3D flight forward at 6 with a gentle roll |
+| `settings` (optional) | from a Settings node |
+
+### Ideogram Deforum Camera
+
+![Ideogram Deforum Camera](docs/node_camera.jpg)
+
+How the camera moves, as Deforum schedules (`frame:(value)`, `t` is the frame number): 3D or 2D, `translation_x/y/z`, `rotation_3d_x/y/z`, `fov_schedule`, `steer` (1 turns gently towards the deepest part of the picture, good for long flights), and for 2D `zoom`, `angle` and where they pivot. `border` sets how edges are filled when the picture moves.
+
+### Ideogram Deforum Settings
+
+![Ideogram Deforum Settings](docs/node_settings.jpg)
+
+The rest: `steps`, prompt `travel` and `travel_strength`, `noise_schedule`, `color_amount`, contrast and sharpening, `loop` (frames at the end that lead back to the first picture, for a seamless loop), `seed_behavior`, colour coherence and palettes, and the motion video's flow method. Only fields changed from their defaults are passed on. Settings nodes chain, and `flight_file` takes a whole pasted ideogram-deforum or Deforum flight file underneath them.
 
 Every setting is described in [ideogram-deforum's README](https://github.com/SyntaxDiffusion/ideogram-deforum#settings).
 
 The progress bar counts frames and shows the newest one. Cancel stops between frames.
+
+## Example workflows
+
+A black-and-white mask loop drives the motion, camera off, cadence 4 with optical flow cadence:
+
+![Mask loop workflow](docs/workflow_mask_loop.jpg)
+
+A camera flight that loops seamlessly back to its first frame:
+
+![Camera workflow](docs/workflow_camera.jpg)
+
+Both are in `workflows/`: drag `mask_loop.json` or `camera_seamless_loop.json` onto ComfyUI. In the mask loop one, point Load Video (Path) at a loop of your own.
 
 ## How it works
 

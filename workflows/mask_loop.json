@@ -1,0 +1,1108 @@
+{
+ "id": "7dd09258-16d9-4504-9e28-4f81977c2c11",
+ "revision": 0,
+ "last_node_id": 8,
+ "last_link_id": 8,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    20,
+    90
+   ],
+   "size": [
+    400,
+    85.99999321831596
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "widgets_values": [
+    "ideogram_4.6_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "ideogram_4.6_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    20,
+    255.99999321831598
+   ],
+   "size": [
+    400,
+    114.00000678168402
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "widgets_values": [
+    "qwen3vl_8b_int8_convrot.safetensors",
+    "ideogram4",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+    "type": "ideogram4",
+    "device": "default"
+   }
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    20,
+    450
+   ],
+   "size": [
+    400,
+    61.99998643663194
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "widgets_values": [
+    "flux2-vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "flux2-vae.safetensors"
+   }
+  },
+  {
+   "id": 4,
+   "type": "VHS_LoadVideoPath",
+   "pos": [
+    20,
+    701.999986436632
+   ],
+   "size": [
+    400,
+    688.000013563368
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VHS_LoadVideoPath"
+   },
+   "inputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "STRING",
+     "widget": {
+      "name": "video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "force_rate",
+     "name": "force_rate",
+     "type": "FLOAT",
+     "widget": {
+      "name": "force_rate"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "custom_width",
+     "name": "custom_width",
+     "type": "INT",
+     "widget": {
+      "name": "custom_width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "custom_height",
+     "name": "custom_height",
+     "type": "INT",
+     "widget": {
+      "name": "custom_height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "frame_load_cap",
+     "name": "frame_load_cap",
+     "type": "INT",
+     "widget": {
+      "name": "frame_load_cap"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "skip_first_frames",
+     "name": "skip_first_frames",
+     "type": "INT",
+     "widget": {
+      "name": "skip_first_frames"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "select_every_nth",
+     "name": "select_every_nth",
+     "type": "INT",
+     "widget": {
+      "name": "select_every_nth"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "meta_batch",
+     "name": "meta_batch",
+     "shape": 7,
+     "type": "VHS_BatchManager",
+     "link": null
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": null
+    },
+    {
+     "localized_name": "format",
+     "name": "format",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4
+     ]
+    },
+    {
+     "localized_name": "frame_count",
+     "name": "frame_count",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "links": null
+    },
+    {
+     "localized_name": "video_info",
+     "name": "video_info",
+     "type": "VHS_VIDEOINFO",
+     "links": null
+    }
+   ],
+   "widgets_values": {
+    "video": "C:/path/to/your/reverse_whirlpool-01-0000-0280.mp4",
+    "force_rate": 0,
+    "custom_width": 0,
+    "custom_height": 0,
+    "frame_load_cap": 0,
+    "skip_first_frames": 0,
+    "select_every_nth": 1,
+    "format": "AnimateDiff",
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {
+      "filename": "C:/path/to/your/reverse_whirlpool-01-0000-0280.mp4",
+      "type": "path",
+      "format": "video/mp4",
+      "force_rate": 0,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 0,
+      "skip_first_frames": 0,
+      "select_every_nth": 1
+     }
+    }
+   },
+   "widgets_values_named": {
+    "video": "C:/path/to/your/reverse_whirlpool-01-0000-0280.mp4",
+    "force_rate": 0,
+    "custom_width": 0,
+    "custom_height": 0,
+    "frame_load_cap": 0,
+    "skip_first_frames": 0,
+    "select_every_nth": 1,
+    "format": "AnimateDiff",
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {
+      "filename": "C:/path/to/your/reverse_whirlpool-01-0000-0280.mp4",
+      "type": "path",
+      "format": "video/mp4",
+      "force_rate": 0,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 0,
+      "skip_first_frames": 0,
+      "select_every_nth": 1
+     }
+    }
+   }
+  },
+  {
+   "id": 5,
+   "type": "IdeogramDeforumFlight",
+   "pos": [
+    1040,
+    90
+   ],
+   "size": [
+    640,
+    760
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "IdeogramDeforumFlight"
+   },
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 3
+    },
+    {
+     "localized_name": "prompts",
+     "name": "prompts",
+     "type": "STRING",
+     "widget": {
+      "name": "prompts"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "frames",
+     "name": "frames",
+     "type": "INT",
+     "widget": {
+      "name": "frames"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_schedule",
+     "name": "strength_schedule",
+     "type": "STRING",
+     "widget": {
+      "name": "strength_schedule"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "diffusion_cadence",
+     "name": "diffusion_cadence",
+     "type": "INT",
+     "widget": {
+      "name": "diffusion_cadence"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "optical_flow_cadence",
+     "name": "optical_flow_cadence",
+     "type": "COMBO",
+     "widget": {
+      "name": "optical_flow_cadence"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "fps",
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "motion_video",
+     "name": "motion_video",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "localized_name": "camera_off_with_video",
+     "name": "camera_off_with_video",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "camera_off_with_video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "first_image",
+     "name": "first_image",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "camera",
+     "name": "camera",
+     "shape": 7,
+     "type": "IDEOGRAM_DEFORUM_CAMERA",
+     "link": null
+    },
+    {
+     "localized_name": "settings",
+     "name": "settings",
+     "shape": 7,
+     "type": "IDEOGRAM_DEFORUM_SETTINGS",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "frames",
+     "name": "frames",
+     "type": "IMAGE",
+     "links": [
+      6
+     ]
+    },
+    {
+     "localized_name": "fps",
+     "name": "fps",
+     "type": "FLOAT",
+     "links": [
+      7
+     ]
+    },
+    {
+     "localized_name": "flight",
+     "name": "flight",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "0: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. An abandoned shopping mall corridor at night stretching straight ahead: shuttered storefronts left and right, flickering fluorescent ceiling tubes, dusty fake palm trees in planters, a cracked terrazzo floor with puddles reflecting pink and teal neon, a dry fountain far ahead.\n70: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. Sliding down inside a long winding translucent blue plastic water slide tube at an indoor water park: glossy cobalt-blue walls curving away ahead, sunlight glowing through the plastic, a thin sheet of rushing water and spray along the bottom, bubbles and droplets everywhere.",
+    96,
+    576,
+    1024,
+    7,
+    "fixed",
+    "0:(0.585)",
+    4,
+    "DIS Medium",
+    24,
+    true
+   ],
+   "widgets_values_named": {
+    "prompts": "0: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. An abandoned shopping mall corridor at night stretching straight ahead: shuttered storefronts left and right, flickering fluorescent ceiling tubes, dusty fake palm trees in planters, a cracked terrazzo floor with puddles reflecting pink and teal neon, a dry fountain far ahead.\n70: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. Sliding down inside a long winding translucent blue plastic water slide tube at an indoor water park: glossy cobalt-blue walls curving away ahead, sunlight glowing through the plastic, a thin sheet of rushing water and spray along the bottom, bubbles and droplets everywhere.",
+    "frames": 96,
+    "width": 576,
+    "height": 1024,
+    "seed": 7,
+    "control_after_generate": "fixed",
+    "strength_schedule": "0:(0.585)",
+    "diffusion_cadence": 4,
+    "optical_flow_cadence": "DIS Medium",
+    "fps": 24,
+    "camera_off_with_video": true
+   },
+   "color": "#5a1f45",
+   "bgcolor": "#2a1424"
+  },
+  {
+   "id": 6,
+   "type": "CreateVideo",
+   "pos": [
+    1780,
+    90
+   ],
+   "size": [
+    440,
+    183.99997287326389
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CreateVideo"
+   },
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 6
+    },
+    {
+     "localized_name": "fps",
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": 7
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "localized_name": "bit_depth",
+     "name": "bit_depth",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "bit_depth"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "color_space",
+     "name": "color_space",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "color_space"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "chroma_subsampling",
+     "name": "chroma_subsampling",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "chroma_subsampling"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "codec",
+     "name": "codec",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VIDEO",
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "widgets_values": [
+    30,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ],
+   "widgets_values_named": {
+    "fps": 30,
+    "bit_depth": "auto",
+    "color_space": "sRGB",
+    "chroma_subsampling": "auto",
+    "codec": "none"
+   }
+  },
+  {
+   "id": 7,
+   "type": "SaveVideo",
+   "pos": [
+    1780,
+    463.9999728732639
+   ],
+   "size": [
+    440,
+    640
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "link": 8
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "format",
+     "name": "format",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "codec",
+     "name": "format.codec",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format.codec"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "codec",
+     "name": "codec",
+     "shape": 7,
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "ideogram_deforum/3_flow_cadence4",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "ideogram_deforum/3_flow_cadence4",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  },
+  {
+   "id": 8,
+   "type": "IdeogramDeforumSettings",
+   "pos": [
+    520,
+    90
+   ],
+   "size": [
+    420,
+    503.9999728732639
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "IdeogramDeforumSettings"
+   },
+   "inputs": [
+    {
+     "localized_name": "settings",
+     "name": "settings",
+     "shape": 7,
+     "type": "IDEOGRAM_DEFORUM_SETTINGS",
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "travel",
+     "name": "travel",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "travel"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "travel_strength",
+     "name": "travel_strength",
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "travel_strength"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "noise_schedule",
+     "name": "noise_schedule",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "noise_schedule"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "color_amount",
+     "name": "color_amount",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "color_amount"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "loop",
+     "name": "loop",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "loop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed_behavior",
+     "name": "seed_behavior",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "seed_behavior"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "contrast_schedule",
+     "name": "contrast_schedule",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "contrast_schedule"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "amount_schedule",
+     "name": "amount_schedule",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "amount_schedule"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sigma_schedule",
+     "name": "sigma_schedule",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "sigma_schedule"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "color_coherence",
+     "name": "color_coherence",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "color_coherence"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "palettes",
+     "name": "palettes",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "palettes"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "hybrid_flow_method",
+     "name": "hybrid_flow_method",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "hybrid_flow_method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "flight_file",
+     "name": "flight_file",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "flight_file"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "settings",
+     "name": "settings",
+     "type": "IDEOGRAM_DEFORUM_SETTINGS",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "widgets_values": [
+    12,
+    40,
+    0.35,
+    "0:(0.065)",
+    "0:(0.6)",
+    0,
+    "iter",
+    "0:(1.0)",
+    "0:(0.1)",
+    "0:(1.0)",
+    "LAB",
+    "travel",
+    "DIS Medium",
+    ""
+   ],
+   "widgets_values_named": {
+    "steps": 12,
+    "travel": 40,
+    "travel_strength": 0.35,
+    "noise_schedule": "0:(0.065)",
+    "color_amount": "0:(0.6)",
+    "loop": 0,
+    "seed_behavior": "iter",
+    "contrast_schedule": "0:(1.0)",
+    "amount_schedule": "0:(0.1)",
+    "sigma_schedule": "0:(1.0)",
+    "color_coherence": "LAB",
+    "palettes": "travel",
+    "hybrid_flow_method": "DIS Medium",
+    "flight_file": ""
+   },
+   "color": "#4a3a1f",
+   "bgcolor": "#241c10"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   5,
+   1,
+   "CLIP"
+  ],
+  [
+   3,
+   3,
+   0,
+   5,
+   2,
+   "VAE"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   12,
+   "IMAGE"
+  ],
+  [
+   5,
+   8,
+   0,
+   5,
+   16,
+   "IDEOGRAM_DEFORUM_SETTINGS"
+  ],
+  [
+   6,
+   5,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   7,
+   5,
+   1,
+   6,
+   1,
+   "FLOAT"
+  ],
+  [
+   8,
+   6,
+   0,
+   7,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Models: Ideogram 4.6",
+   "bounding": [
+    0,
+    0,
+    440,
+    531.999986436632
+   ],
+   "color": "#335",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Motion: a mask loop drives it",
+   "bounding": [
+    0,
+    611.999986436632,
+    440,
+    798.000013563368
+   ],
+   "color": "#2b4a3f",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Optional: more settings",
+   "bounding": [
+    500,
+    0,
+    460,
+    613.9999728732639
+   ],
+   "color": "#4a3a1f",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "The whole flight in one node",
+   "bounding": [
+    1020,
+    0,
+    680,
+    870
+   ],
+   "color": "#5a1f45",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "Output",
+   "bounding": [
+    1760,
+    0,
+    480,
+    1123.999972873264
+   ],
+   "color": "#3f3f6b",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.9,
+   "offset": [
+    416,
+    110
+   ]
+  }
+ },
+ "version": 0.4
+}
