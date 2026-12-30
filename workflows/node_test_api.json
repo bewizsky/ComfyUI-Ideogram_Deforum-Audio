@@ -1,0 +1,95 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ideogram_4.6_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+   "type": "ideogram4"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "flux2-vae.safetensors"
+  }
+ },
+ "4": {
+  "class_type": "VHS_LoadVideoPath",
+  "inputs": {
+   "video": "//nostromo.local/nostromo/Movies/Renders/Masks/Constant/reverse_whirlpool-01-0000-0280.mp4",
+   "force_rate": 0,
+   "custom_width": 0,
+   "custom_height": 0,
+   "frame_load_cap": 0,
+   "skip_first_frames": 0,
+   "select_every_nth": 1
+  }
+ },
+ "5": {
+  "class_type": "IdeogramDeforumFlight",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "clip": [
+    "2",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ],
+   "prompts": "0: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. A flooded stone temple courtyard stretching straight ahead: shallow clear water full of orange and white koi, moss-covered stone lanterns left and right, red wooden gates in a row, floating lotus leaves, soft morning mist.\n40: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. Deep underwater at night in a vast sea cave stretching ahead: glowing bioluminescent jellyfish and blue plankton swirling everywhere, coral pillars left and right, rays of moonlight from above.",
+   "frames": 48,
+   "width": 576,
+   "height": 1024,
+   "seed": 11,
+   "animation_mode": "3D",
+   "translation_z": "0:(6)",
+   "rotation_3d_z": "0:(0)",
+   "strength_schedule": "0:(0.585)",
+   "diffusion_cadence": 4,
+   "optical_flow_cadence": "DIS Medium",
+   "steps": 12,
+   "fps": 24.0,
+   "motion_video": [
+    "4",
+    0
+   ],
+   "camera_off_with_video": true,
+   "settings": "{\"travel\": 30, \"color_amount\": 0.7}"
+  }
+ },
+ "6": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "5",
+    0
+   ],
+   "fps": [
+    "5",
+    1
+   ]
+  }
+ },
+ "7": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "6",
+    0
+   ],
+   "filename_prefix": "ideogram_deforum/node_test",
+   "format": "auto",
+   "codec": "auto"
+  }
+ }
+}

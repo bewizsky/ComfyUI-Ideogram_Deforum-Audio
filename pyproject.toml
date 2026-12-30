@@ -1,0 +1,13 @@
+[project]
+name = "comfyui-ideogram-deforum"
+description = "Deforum on Ideogram 4.6 as one ComfyUI node: the whole flight in a single run. Built on SyntaxDiffusion's ideogram-deforum."
+version = "0.1.0"
+license = { file = "LICENSE" }
+dependencies = ["opencv-python", "transformers"]
+
+[project.urls]
+Repository = "https://github.com/purzbeats/ComfyUI-Ideogram_Deforum"
+
+[tool.comfy]
+PublisherId = ""
+DisplayName = "Ideogram Deforum"
