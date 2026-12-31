@@ -1,0 +1,149 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "ideogram_4.6_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "ideogram4",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "your_audio.wav"
+    }
+  },
+  "11": {
+    "class_type": "Eyes4AIDeforumAudioControl",
+    "inputs": {
+      "audio": [
+        "4",
+        0
+      ],
+      "frames": 48,
+      "fps": 24.0,
+      "offset_seconds": 0.0,
+      "fit_to_audio": false,
+      "motion": 1.0,
+      "evolution": 0.35,
+      "detail": 0.2,
+      "attack_seconds": 0.015,
+      "release_seconds": 0.22,
+      "enabled": true
+    }
+  },
+  "8": {
+    "class_type": "IdeogramDeforumSettings",
+    "inputs": {
+      "steps": 12,
+      "travel": 12,
+      "color_coherence": "None",
+      "loop": 0
+    }
+  },
+  "9": {
+    "class_type": "IdeogramDeforumCamera",
+    "inputs": {
+      "animation_mode": "2D",
+      "translation_z": "0:(6)",
+      "translation_x": "0:(0)",
+      "translation_y": "0:(0)",
+      "rotation_3d_x": "0:(0)",
+      "rotation_3d_y": "0:(0)",
+      "rotation_3d_z": "0:(0.4*cos(t/60))",
+      "fov_schedule": "0:(70)",
+      "steer": "0:(0)",
+      "zoom": "0:(1.002)",
+      "angle": "0:(0)",
+      "transform_center_x": "0:(0.5)",
+      "transform_center_y": "0:(0.5)",
+      "border": "reflect"
+    }
+  },
+  "5": {
+    "class_type": "IdeogramDeforumFlight",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "prompts": "0: Photo-real cinematic journey through an enormous luminous alien crystal tunnel, clear vanishing point, intricate blue bioluminescent crystals, atmospheric light, detailed natural surfaces.\n36: Photo-real cinematic journey into a futuristic iridescent coral city, illuminated geometric architecture, forward view and rich violet and teal light.",
+      "frames": [
+        "11",
+        2
+      ],
+      "width": 384,
+      "height": 576,
+      "seed": 42,
+      "strength_schedule": "0:(0.62)",
+      "diffusion_cadence": 4,
+      "optical_flow_cadence": "DIS Medium",
+      "fps": [
+        "11",
+        3
+      ],
+      "camera": [
+        "9",
+        0
+      ],
+      "settings": [
+        "8",
+        0
+      ],
+      "audio_reactivity": [
+        "11",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "5",
+        0
+      ],
+      "fps": [
+        "5",
+        1
+      ],
+      "audio": [
+        "11",
+        1
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "6",
+        0
+      ],
+      "filename_prefix": "eyes4ai/audio_deforum",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

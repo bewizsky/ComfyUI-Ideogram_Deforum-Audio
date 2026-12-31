@@ -1,0 +1,1323 @@
+{
+  "id": "b6958e03-64d9-4870-a259-a19265748ac9",
+  "revision": 0,
+  "last_node_id": 11,
+  "last_link_id": 13,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        20,
+        90
+      ],
+      "size": [
+        400,
+        85.99999321831596
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "unet_name",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "weight_dtype",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "ideogram_4.6_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "ideogram_4.6_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        20,
+        255.99999321831598
+      ],
+      "size": [
+        400,
+        114.00000678168402
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "ideogram4",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "ideogram4",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        20,
+        450
+      ],
+      "size": [
+        400,
+        61.99998643663194
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 5,
+      "type": "IdeogramDeforumFlight",
+      "pos": [
+        1170,
+        80
+      ],
+      "size": [
+        660,
+        810
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "IdeogramDeforumFlight"
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "localized_name": "prompts",
+          "name": "prompts",
+          "type": "STRING",
+          "widget": {
+            "name": "prompts"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "frames",
+          "name": "frames",
+          "type": "INT",
+          "widget": {
+            "name": "frames"
+          },
+          "link": 11
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength_schedule",
+          "name": "strength_schedule",
+          "type": "STRING",
+          "widget": {
+            "name": "strength_schedule"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "diffusion_cadence",
+          "name": "diffusion_cadence",
+          "type": "INT",
+          "widget": {
+            "name": "diffusion_cadence"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "optical_flow_cadence",
+          "name": "optical_flow_cadence",
+          "type": "COMBO",
+          "widget": {
+            "name": "optical_flow_cadence"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 12
+        },
+        {
+          "localized_name": "motion_video",
+          "name": "motion_video",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "camera_off_with_video",
+          "name": "camera_off_with_video",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "camera_off_with_video"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "first_image",
+          "name": "first_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "camera",
+          "name": "camera",
+          "shape": 7,
+          "type": "IDEOGRAM_DEFORUM_CAMERA",
+          "link": 5
+        },
+        {
+          "localized_name": "settings",
+          "name": "settings",
+          "shape": 7,
+          "type": "IDEOGRAM_DEFORUM_SETTINGS",
+          "link": 4
+        },
+        {
+          "localized_name": "audio_reactivity",
+          "name": "audio_reactivity",
+          "type": "EYES4AI_DEFORUM_AUDIO_CONTROL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "frames",
+          "name": "frames",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            7
+          ]
+        },
+        {
+          "localized_name": "flight",
+          "name": "flight",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "0: Photo-real cinematic journey through an enormous luminous alien crystal tunnel, clear vanishing point, intricate blue bioluminescent crystals, atmospheric light, detailed natural surfaces.\n36: Photo-real cinematic journey into a futuristic iridescent coral city, illuminated geometric architecture, forward view and rich violet and teal light.",
+        48,
+        384,
+        576,
+        42,
+        "fixed",
+        "0:(0.62)",
+        4,
+        "DIS Medium",
+        24,
+        true
+      ],
+      "widgets_values_named": {
+        "prompts": "0: Photo-real cinematic journey through an enormous luminous alien crystal tunnel, clear vanishing point, intricate blue bioluminescent crystals, atmospheric light, detailed natural surfaces.\n36: Photo-real cinematic journey into a futuristic iridescent coral city, illuminated geometric architecture, forward view and rich violet and teal light.",
+        "frames": 48,
+        "width": 384,
+        "height": 576,
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "strength_schedule": "0:(0.62)",
+        "diffusion_cadence": 4,
+        "optical_flow_cadence": "DIS Medium",
+        "fps": 24,
+        "camera_off_with_video": true
+      },
+      "color": "#5a1f45",
+      "bgcolor": "#2a1424"
+    },
+    {
+      "id": 6,
+      "type": "CreateVideo",
+      "pos": [
+        1940,
+        80
+      ],
+      "size": [
+        440,
+        183.99997287326389
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 7
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 13
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "bit_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color_space",
+          "name": "color_space",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color_space"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "chroma_subsampling",
+          "name": "chroma_subsampling",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "chroma_subsampling"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VIDEO",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "widgets_values": [
+        30,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 30,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 7,
+      "type": "SaveVideo",
+      "pos": [
+        2450,
+        80
+      ],
+      "size": [
+        440,
+        640
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 8
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ideogram_deforum/1_chris_default_3d",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ideogram_deforum/1_chris_default_3d",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 8,
+      "type": "IdeogramDeforumSettings",
+      "pos": [
+        520,
+        801.999986436632
+      ],
+      "size": [
+        420,
+        504.00004069010413
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "IdeogramDeforumSettings"
+      },
+      "inputs": [
+        {
+          "localized_name": "settings",
+          "name": "settings",
+          "shape": 7,
+          "type": "IDEOGRAM_DEFORUM_SETTINGS",
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "travel",
+          "name": "travel",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "travel"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "travel_strength",
+          "name": "travel_strength",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "travel_strength"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "noise_schedule",
+          "name": "noise_schedule",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "noise_schedule"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color_amount",
+          "name": "color_amount",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "color_amount"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "loop",
+          "name": "loop",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "loop"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed_behavior",
+          "name": "seed_behavior",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "seed_behavior"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "contrast_schedule",
+          "name": "contrast_schedule",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "contrast_schedule"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "amount_schedule",
+          "name": "amount_schedule",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "amount_schedule"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sigma_schedule",
+          "name": "sigma_schedule",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "sigma_schedule"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color_coherence",
+          "name": "color_coherence",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color_coherence"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "palettes",
+          "name": "palettes",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "palettes"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "hybrid_flow_method",
+          "name": "hybrid_flow_method",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "hybrid_flow_method"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "flight_file",
+          "name": "flight_file",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "flight_file"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "settings",
+          "name": "settings",
+          "type": "IDEOGRAM_DEFORUM_SETTINGS",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        12,
+        12,
+        0.35,
+        "0:(0.065)",
+        "0:(0.6)",
+        0,
+        "iter",
+        "0:(1.0)",
+        "0:(0.1)",
+        "0:(1.0)",
+        "None",
+        "travel",
+        "DIS Medium",
+        ""
+      ],
+      "widgets_values_named": {
+        "steps": 12,
+        "travel": 12,
+        "travel_strength": 0.35,
+        "noise_schedule": "0:(0.065)",
+        "color_amount": "0:(0.6)",
+        "loop": 0,
+        "seed_behavior": "iter",
+        "contrast_schedule": "0:(1.0)",
+        "amount_schedule": "0:(0.1)",
+        "sigma_schedule": "0:(1.0)",
+        "color_coherence": "None",
+        "palettes": "travel",
+        "hybrid_flow_method": "DIS Medium",
+        "flight_file": ""
+      },
+      "color": "#4a3a1f",
+      "bgcolor": "#241c10"
+    },
+    {
+      "id": 9,
+      "type": "IdeogramDeforumCamera",
+      "pos": [
+        520,
+        90
+      ],
+      "size": [
+        420,
+        521.999986436632
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "IdeogramDeforumCamera"
+      },
+      "inputs": [
+        {
+          "localized_name": "animation_mode",
+          "name": "animation_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "animation_mode"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "translation_z",
+          "name": "translation_z",
+          "type": "STRING",
+          "widget": {
+            "name": "translation_z"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "translation_x",
+          "name": "translation_x",
+          "type": "STRING",
+          "widget": {
+            "name": "translation_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "translation_y",
+          "name": "translation_y",
+          "type": "STRING",
+          "widget": {
+            "name": "translation_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation_3d_x",
+          "name": "rotation_3d_x",
+          "type": "STRING",
+          "widget": {
+            "name": "rotation_3d_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation_3d_y",
+          "name": "rotation_3d_y",
+          "type": "STRING",
+          "widget": {
+            "name": "rotation_3d_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation_3d_z",
+          "name": "rotation_3d_z",
+          "type": "STRING",
+          "widget": {
+            "name": "rotation_3d_z"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fov_schedule",
+          "name": "fov_schedule",
+          "type": "STRING",
+          "widget": {
+            "name": "fov_schedule"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steer",
+          "name": "steer",
+          "type": "STRING",
+          "widget": {
+            "name": "steer"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "zoom",
+          "name": "zoom",
+          "type": "STRING",
+          "widget": {
+            "name": "zoom"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "angle",
+          "name": "angle",
+          "type": "STRING",
+          "widget": {
+            "name": "angle"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "transform_center_x",
+          "name": "transform_center_x",
+          "type": "STRING",
+          "widget": {
+            "name": "transform_center_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "transform_center_y",
+          "name": "transform_center_y",
+          "type": "STRING",
+          "widget": {
+            "name": "transform_center_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "border",
+          "name": "border",
+          "type": "COMBO",
+          "widget": {
+            "name": "border"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "camera",
+          "name": "camera",
+          "type": "IDEOGRAM_DEFORUM_CAMERA",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "widgets_values": [
+        "2D",
+        "0:(6)",
+        "0:(0)",
+        "0:(0)",
+        "0:(0)",
+        "0:(0)",
+        "0:(0.4*cos(t/60))",
+        "0:(70)",
+        "0:(0)",
+        "0:(1.002)",
+        "0:(0)",
+        "0:(0.5)",
+        "0:(0.5)",
+        "reflect"
+      ],
+      "widgets_values_named": {
+        "animation_mode": "2D",
+        "translation_z": "0:(6)",
+        "translation_x": "0:(0)",
+        "translation_y": "0:(0)",
+        "rotation_3d_x": "0:(0)",
+        "rotation_3d_y": "0:(0)",
+        "rotation_3d_z": "0:(0.4*cos(t/60))",
+        "fov_schedule": "0:(70)",
+        "steer": "0:(0)",
+        "zoom": "0:(1.002)",
+        "angle": "0:(0)",
+        "transform_center_x": "0:(0.5)",
+        "transform_center_y": "0:(0.5)",
+        "border": "reflect"
+      },
+      "color": "#1f3a5a",
+      "bgcolor": "#101c2a"
+    },
+    {
+      "id": 10,
+      "type": "LoadAudio",
+      "pos": [
+        30,
+        750
+      ],
+      "size": [
+        360,
+        120
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "audio"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        "your_audio.wav"
+      ],
+      "widgets_values_named": {
+        "audio": "your_audio.wav"
+      }
+    },
+    {
+      "id": 11,
+      "type": "Eyes4AIDeforumAudioControl",
+      "pos": [
+        520,
+        750
+      ],
+      "size": [
+        465,
+        440
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Eyes4AIDeforumAudioControl"
+      },
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 9
+        },
+        {
+          "localized_name": "frames",
+          "name": "frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "frames"
+          }
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "localized_name": "offset_seconds",
+          "name": "offset_seconds",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "offset_seconds"
+          }
+        },
+        {
+          "localized_name": "fit_to_audio",
+          "name": "fit_to_audio",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "fit_to_audio"
+          }
+        },
+        {
+          "localized_name": "motion",
+          "name": "motion",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "motion"
+          }
+        },
+        {
+          "localized_name": "evolution",
+          "name": "evolution",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "evolution"
+          }
+        },
+        {
+          "localized_name": "detail",
+          "name": "detail",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "detail"
+          }
+        },
+        {
+          "localized_name": "attack_seconds",
+          "name": "attack_seconds",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "attack_seconds"
+          }
+        },
+        {
+          "localized_name": "release_seconds",
+          "name": "release_seconds",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "release_seconds"
+          }
+        },
+        {
+          "localized_name": "enabled",
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "enabled"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "control",
+          "name": "control",
+          "type": "EYES4AI_DEFORUM_AUDIO_CONTROL",
+          "links": [
+            10
+          ]
+        },
+        {
+          "localized_name": "aligned_audio",
+          "name": "aligned_audio",
+          "type": "AUDIO",
+          "links": [
+            13
+          ]
+        },
+        {
+          "localized_name": "frames",
+          "name": "frames",
+          "type": "INT",
+          "links": [
+            11
+          ]
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            12
+          ]
+        },
+        {
+          "localized_name": "analysis_json",
+          "name": "analysis_json",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        48,
+        24,
+        0,
+        false,
+        1,
+        0.35,
+        0.2,
+        0.015,
+        0.22,
+        true
+      ],
+      "widgets_values_named": {
+        "frames": 48,
+        "fps": 24,
+        "offset_seconds": 0,
+        "fit_to_audio": false,
+        "motion": 1,
+        "evolution": 0.35,
+        "detail": 0.2,
+        "attack_seconds": 0.015,
+        "release_seconds": 0.22,
+        "enabled": true
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      5,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      2,
+      "VAE"
+    ],
+    [
+      4,
+      8,
+      0,
+      5,
+      16,
+      "IDEOGRAM_DEFORUM_SETTINGS"
+    ],
+    [
+      5,
+      9,
+      0,
+      5,
+      15,
+      "IDEOGRAM_DEFORUM_CAMERA"
+    ],
+    [
+      6,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      5,
+      1,
+      6,
+      1,
+      "FLOAT"
+    ],
+    [
+      8,
+      6,
+      0,
+      7,
+      0,
+      "VIDEO"
+    ],
+    [
+      9,
+      10,
+      0,
+      11,
+      0,
+      "AUDIO"
+    ],
+    [
+      10,
+      11,
+      0,
+      5,
+      17,
+      "EYES4AI_DEFORUM_AUDIO_CONTROL"
+    ],
+    [
+      11,
+      11,
+      2,
+      5,
+      4,
+      "INT"
+    ],
+    [
+      12,
+      11,
+      3,
+      5,
+      11,
+      "FLOAT"
+    ],
+    [
+      13,
+      11,
+      1,
+      6,
+      2,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        416,
+        110
+      ]
+    }
+  },
+  "version": 0.4
+}

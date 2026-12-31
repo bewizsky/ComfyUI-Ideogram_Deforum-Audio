@@ -1,3 +1,54 @@
+# Eyes4AI Audio-Reactive Ideogram Deforum (experimental)
+
+**A fork of [Purz's ComfyUI-Ideogram_Deforum](https://github.com/purzbeats/ComfyUI-Ideogram_Deforum), which integrates [SyntaxDiffusion's ideogram-deforum](https://github.com/SyntaxDiffusion/ideogram-deforum).** The upstream authors' MIT notices are retained. Eyes4AI adds an audio analysis and modulation path, not a new image model. Upstream tested base: `b47ac0eeb88254a8b402c282dd7f91f6c6bc2932`.
+
+## What's added
+- Load Audio → **Eyes4AI Deforum Audio Control** → Flight's optional audio_reactivity input.
+- Audio control's frames and fps connect to Flight; aligned_audio goes to Create Video. The audio is trimmed/padded exactly to the visual duration at its original rate and channel count.
+- Short-window FFT extracts bass (20–180Hz), mids (180–2200Hz), treble (2.2–12kHz or Nyquist) and overall energy. Positive spectral flux selects transients; attack/release smooth envelopes.
+- 2D camera zoom/angle/drift or 3D depth-flight forward velocity/rotation responds to those features. Transients lower existing repaint preservation at the next eligible repaint; brighter frequencies increase detail/noise and overall energy can boost contrast. Manual camera curves and prompt travel remain the foundation.
+- Toggle enabled off for a matched nonreactive comparison with the same seed/audio. The node's analysis_json records detected transient timestamps (not a certified beat tracker). No copyrighted track or audio is bundled.
+- Uses NumPy plus ComfyUI's existing dependencies; no additional audio-analysis package or paid API.
+
+## Install / first test
+Requires ComfyUI with Ideogram 4.6 native support (target v0.50.0; full live GPU validation is pending). Install only one copy of the original Deforum node family; move the original outside custom_nodes before using this fork to avoid duplicate node IDs.
+
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/bewizsky/ComfyUI-Ideogram_Deforum-Audio.git
+```
+
+Restart ComfyUI, load `workflows/eyes4ai_audio_reactive.json`, and select a local WAV/MP3 via Load Audio. The placeholder your_audio.wav is not bundled. Start at 48 frames, 24 FPS, 384×576, cadence 4, 12 steps, 2D, color coherence None; no depth model required. The API graph is `workflows/eyes4ai_audio_reactive_api.json`. Change prompts to your own concept. For 3D use the Camera node's 3D selection; Depth Anything V2 Small will be needed. With a motion video and camera_off_with_video enabled, audio camera effects are deliberately disabled while repaint/detail still react. For audio-synchronized work start with loop=0. Higher camera gains or lower preservation can cause drift; use short tests first.
+
+| Control | Starting value | Purpose |
+|---|---:|---|
+| motion | 1.0 | Bass and transient-driven camera dynamics |
+| evolution | 0.35 | How strongly music affects repaint preservation |
+| detail | 0.20 | Treble-driven texture/contrast |
+| attack / release | 0.015 / 0.22 s | Smoothing, shorter release means tighter hits |
+| fit_to_audio | off | Turn on only when ready for full-duration renders; overrides frames |
+| offset_seconds | 0.0 | Analyze and mux a chosen excerpt |
+| enabled | true | Switch off for an identical-settings comparison |
+
+## Model storage (official published metadata, decimal bytes)
+Accept the model license yourself at [Ideogram 4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy); use your own approved HF access.
+- diffusion_models/ideogram_4.6_int8_convrot.safetensors: 9,588,217,306 bytes
+- text_encoders/qwen3vl_8b_int8_convrot.safetensors: 9,350,798,360 bytes
+- vae/flux2-vae.safetensors: 336,211,292 bytes
+- **Total: 19,275,226,958 bytes (~19.28 GB / 17.95 GiB)**, within a 20 GB MODEL budget without magic-prompt LoRA/depth model. Actual disk space also includes code, packages, logs and outputs. The gated model has its own license; the fork's MIT license does not grant model rights or hosting rights.
+- 15 GB T4 VRAM fit and performance are unverified for this new flight. A prior standalone editor test is not an animation benchmark. Start small; do not claim GPU results until actual rendering and timing.
+
+The included Kaggle notebook is a recipe for an own-account, free-first GPU test using Kaggle Secrets `HF_TOKEN`; no public hosted inference site, no embedded secrets. Enable GPU + Internet in the notebook, add your audio as a private input, and inspect output. It has not been run end-to-end on Kaggle yet.
+
+## Verification
+```
+python tests/test_audio_reactivity.py
+python tests/test_flight_integration.py
+```
+Nine audio/schedule CPU unit tests passed; the real upstream camera/flight loop also processed 96 indexed frames in a private four-second supplied-audio diagnostic with a deterministic identity painter. That proves real camera motion and repaint clock modulation, **not** Ideogram inference quality or VRAM. GUI graph endpoints and API references have been statically validated. Actual live ComfyUI registration and GPU render are pending.
+
+Original upstream documentation below.
+---
 # ComfyUI-Ideogram_Deforum
 
 Deforum on Ideogram 4.6 as one ComfyUI node. **Ideogram Deforum Flight** flies the whole animation in a single run: every frame is the last one, moved by the camera (or by a video) and repainted a little, while the prompts travel from one place to the next. ComfyUI sees one long node and gets every frame back as an image batch, so there is no looping or batch trickery in the graph.
@@ -10,7 +61,7 @@ Clone into `ComfyUI/custom_nodes` and restart ComfyUI:
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/purzbeats/ComfyUI-Ideogram_Deforum
+git clone https://github.com/bewizsky/ComfyUI-Ideogram_Deforum-Audio
 ```
 
 It needs nothing beyond what ComfyUI already ships with (PyTorch, OpenCV, transformers). In 3D mode, Depth Anything V2 Small is downloaded from Hugging Face the first time.

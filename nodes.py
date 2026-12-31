@@ -13,6 +13,7 @@ from .comfy_model import ComfyIdeogram
 from .ideogram_deforum import check, flow, schedules
 from .ideogram_deforum.circle import circle
 from .ideogram_deforum.flight import fly
+from . import audio_reactivity as audio_fx
 
 EXAMPLE_PROMPTS = """0: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. A narrow path through a misty rainforest, giant mossy trees left and right, ferns, golden sunbeams.
 100: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. A vast crystal cavern, giant glowing amethyst and turquoise crystals growing from the walls left and right, wet black rock."""
@@ -25,6 +26,7 @@ CAMERA_DEFAULTS = {"animation_mode": "3D", "translation_x": "0:(0)", "translatio
                    "transform_center_y": "0:(0.5)", "fov_schedule": "0:(70)", "steer": "0:(0)", "border": "reflect"}
 CAMERA_TYPE = io.Custom("IDEOGRAM_DEFORUM_CAMERA")
 SETTINGS = io.Custom("IDEOGRAM_DEFORUM_SETTINGS")
+AUDIO_REACTIVITY = io.Custom("EYES4AI_DEFORUM_AUDIO_CONTROL")
 CAMERA = ("translation_x", "translation_y", "translation_z", "rotation_3d_x", "rotation_3d_y", "rotation_3d_z", "zoom", "angle")
 
 
@@ -77,6 +79,7 @@ class IdeogramDeforumFlight(io.ComfyNode):
                 io.Image.Input("first_image", optional=True, tooltip="Start from this picture instead of painting the first frame."),
                 CAMERA_TYPE.Input("camera", optional=True, tooltip="From an Ideogram Deforum Camera node. Not plugged in: a 3D flight forward at 6 with a gentle roll."),
                 SETTINGS.Input("settings", optional=True, tooltip="Everything else, from an Ideogram Deforum Settings node."),
+                AUDIO_REACTIVITY.Input("audio_reactivity", optional=True, tooltip="Optional Eyes4AI Audio Control. Connect its frame count and FPS outputs too."),
             ],
             outputs=[io.Image.Output(display_name="frames"), io.Float.Output(display_name="fps"), io.String.Output(display_name="flight")],
         )
@@ -84,7 +87,7 @@ class IdeogramDeforumFlight(io.ComfyNode):
     @classmethod
     @torch.inference_mode()
     def execute(cls, model, clip, vae, prompts, frames, width, height, seed, strength_schedule,
-                diffusion_cadence, optical_flow_cadence, fps, motion_video=None, camera_off_with_video=True, first_image=None, camera=None, settings=None) -> io.NodeOutput:
+                diffusion_cadence, optical_flow_cadence, fps, motion_video=None, camera_off_with_video=True, first_image=None, camera=None, settings=None, audio_reactivity=None) -> io.NodeOutput:
         settings = settings or {}
         moves = camera if camera is not None else {**CAMERA_DEFAULTS, **{k: v for k, v in settings.items() if k in CAMERA_DEFAULTS}}
         flight = {**settings, **moves, "max_frames": frames, "W": width, "H": height, "seed": seed, "fps": fps,
@@ -105,6 +108,14 @@ class IdeogramDeforumFlight(io.ComfyNode):
             flight["video_init_path"] = [to_array(f) for f in motion_video]              # flow.Video takes frames as well as a file
 
         s, curves, _ = schedules.plan(flight)
+        if audio_reactivity is not None:
+            if abs(float(audio_reactivity["fps"])-fps)>1e-6:
+                raise ValueError("Connect Audio Control FPS to Flight FPS.")
+            flight, curves = audio_fx.apply_audio(
+                flight, curves, audio_reactivity["features"],
+                motion=audio_reactivity["motion"], evolution=audio_reactivity["evolution"],
+                detail=audio_reactivity["detail"], enabled=audio_reactivity["enabled"],
+                camera_enabled=not (motion_video is not None and camera_off_with_video))
         painter = ComfyIdeogram(model, clip, vae)
         depth = None
         if s["animation_mode"] == "3D":
@@ -116,18 +127,20 @@ class IdeogramDeforumFlight(io.ComfyNode):
             for prompt in dict.fromkeys(s["prompts"].values()):
                 stills[prompt] = painter.paint([(1.0, prompt)], s["W"], s["H"], s["steps"], s["seed"])
 
-        bar, out = comfy.utils.ProgressBar(frames), []
+        bar, out = comfy.utils.ProgressBar(frames), {}
         args = (painter, flight, depth, first, stills, 0, None, curves)
         try:
             for t, x in circle(*args, start=None) if s["loop"] else fly(*args):
-                out.append(x)
+                out[t] = x
                 comfy.model_management.throw_exception_if_processing_interrupted()
                 bar.update_absolute(len(out), frames, ("JPEG", Image.fromarray(x), 512))
                 if len(out) >= frames:
                     break
         finally:
             del depth
-        images = torch.from_numpy(np.stack(out)).float() / 255
+        if sorted(out) != list(range(frames)):
+            raise RuntimeError(f'Flight emitted {len(out)} of {frames} required indexed frames.')
+        images = torch.from_numpy(np.stack([out[t] for t in range(frames)])).float() / 255
         record = {k: v for k, v in flight.items() if k != "video_init_path"}
         return io.NodeOutput(images, float(fps), json.dumps(record, indent=1, ensure_ascii=False))
 
@@ -206,3 +219,47 @@ class IdeogramDeforumCamera(io.ComfyNode):
     @classmethod
     def execute(cls, **moves) -> io.NodeOutput:
         return io.NodeOutput({**CAMERA_DEFAULTS, **moves})
+
+
+class Eyes4AIDeforumAudioControl(io.ComfyNode):
+    @classmethod
+    def define_schema(cls) -> io.Schema:
+        return io.Schema(
+            node_id="Eyes4AIDeforumAudioControl",
+            display_name="Eyes4AI Deforum Audio Control",
+            category="Ideogram Deforum",
+            description="Analyzes real audio to drive Deforum camera and repaint. Connect control, frames and fps to Flight and aligned audio to Create Video.",
+            inputs=[
+                io.Audio.Input("audio"),
+                io.Int.Input("frames", default=48, min=2, max=100000),
+                io.Float.Input("fps", default=24.0,min=1.0,max=120.0,step=1.0),
+                io.Float.Input("offset_seconds",default=0.0,min=0.0,max=36000.0,step=0.1),
+                io.Boolean.Input("fit_to_audio",default=False,tooltip="Derive frame count from remaining audio. Long flights can use substantial VRAM/RAM/time."),
+                io.Float.Input("motion",default=1.0,min=0.0,max=2.0,step=0.05),
+                io.Float.Input("evolution",default=0.35,min=0.0,max=1.0,step=0.05),
+                io.Float.Input("detail",default=0.2,min=0.0,max=1.0,step=0.05),
+                io.Float.Input("attack_seconds",default=0.015,min=0.001,max=0.5,step=0.005),
+                io.Float.Input("release_seconds",default=0.22,min=0.02,max=2.0,step=0.02),
+                io.Boolean.Input("enabled",default=True),
+            ],
+            outputs=[AUDIO_REACTIVITY.Output(display_name="control"),io.Audio.Output(display_name="aligned_audio"),
+                     io.Int.Output(display_name="frames"),io.Float.Output(display_name="fps"),io.String.Output(display_name="analysis_json")],
+        )
+
+    @classmethod
+    def execute(cls,audio,frames,fps,offset_seconds,fit_to_audio,motion,evolution,detail,attack_seconds,release_seconds,enabled):
+        waveform=audio["waveform"]
+        if waveform.ndim != 3 or waveform.shape[0] != 1:
+            raise ValueError("Provide exactly one audio clip (AUDIO waveform [1,channels,samples]).")
+        sample_rate=int(audio["sample_rate"])
+        array=waveform.detach().float().cpu().numpy()
+        if offset_seconds*sample_rate >= array.shape[-1]:
+            raise ValueError("Audio offset is beyond clip duration.")
+        if fit_to_audio:
+            frames=int(np.ceil((array.shape[-1]/sample_rate-offset_seconds)*fps))
+            if not 2<=frames<=100000:raise ValueError("Derived audio duration is outside the supported frame range.")
+        features=audio_fx.analyze(array[0],sample_rate,frames,fps,offset_seconds,attack_seconds,release_seconds)
+        aligned=audio_fx.fit_audio(array,sample_rate,frames,fps,offset_seconds)
+        control=dict(features=features,fps=float(fps),motion=motion,evolution=evolution,detail=detail,enabled=enabled)
+        return io.NodeOutput(control,{"waveform":torch.from_numpy(aligned),"sample_rate":sample_rate},int(frames),float(fps),
+                             audio_fx.summary(features,sample_rate,frames,fps,offset_seconds))
