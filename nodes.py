@@ -14,6 +14,7 @@ from .ideogram_deforum import check, flow, schedules
 from .ideogram_deforum.circle import circle
 from .ideogram_deforum.flight import fly
 from . import audio_reactivity as audio_fx
+from . import audio_motion_pattern as audio_pattern
 
 EXAMPLE_PROMPTS = """0: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. A narrow path through a misty rainforest, giant mossy trees left and right, ferns, golden sunbeams.
 100: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. A vast crystal cavern, giant glowing amethyst and turquoise crystals growing from the walls left and right, wet black rock."""
@@ -263,3 +264,31 @@ class Eyes4AIDeforumAudioControl(io.ComfyNode):
         control=dict(features=features,fps=float(fps),motion=motion,evolution=evolution,detail=detail,enabled=enabled)
         return io.NodeOutput(control,{"waveform":torch.from_numpy(aligned),"sample_rate":sample_rate},int(frames),float(fps),
                              audio_fx.summary(features,sample_rate,frames,fps,offset_seconds))
+
+
+class Eyes4AIDeforumAudioMotionPattern(io.ComfyNode):
+    @classmethod
+    def define_schema(cls) -> io.Schema:
+        return io.Schema(
+            node_id="Eyes4AIDeforumAudioMotionPattern",
+            display_name="Eyes4AI Audio Motion Pattern",
+            category="Ideogram Deforum",
+            description="Generates beat-driven grayscale motion video frames. Connect to Flight motion_video for optical flow (not a visible overlay).",
+            inputs=[
+                AUDIO_REACTIVITY.Input("control"),
+                io.Combo.Input("pattern", options=list(audio_pattern.MODES),default="iris rings"),
+                io.Int.Input("width",default=384,min=64,max=2048,step=16),
+                io.Int.Input("height",default=224,min=64,max=2048,step=16),
+                io.Float.Input("density",default=6.0,min=1.0,max=16.0,step=0.5),
+                io.Float.Input("speed",default=0.45,min=0.0,max=3.0,step=0.05),
+                io.Float.Input("response",default=1.0,min=0.0,max=2.0,step=0.05),
+            ],
+            outputs=[io.Image.Output(display_name="motion_video")],
+        )
+    @classmethod
+    def execute(cls,control,pattern,width,height,density,speed,response):
+        features=control["features"]
+        if not control.get("enabled",True):
+            features={k:np.zeros_like(v) for k,v in features.items()}
+        frames=audio_pattern.pattern_frames(features,control["fps"],width,height,pattern,density,speed,response)
+        return io.NodeOutput(torch.from_numpy(frames))
