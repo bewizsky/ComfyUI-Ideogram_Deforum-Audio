@@ -362,8 +362,8 @@
       "widgets_values": [
         "0: Photo-real cinematic journey through an enormous luminous alien crystal tunnel, clear vanishing point, intricate blue bioluminescent crystals, atmospheric light, detailed natural surfaces.\n36: Photo-real cinematic journey into a futuristic iridescent coral city, illuminated geometric architecture, forward view and rich violet and teal light.",
         48,
-        384,
-        224,
+        448,
+        256,
         42,
         "fixed",
         "0:(0.62)",
@@ -375,8 +375,8 @@
       "widgets_values_named": {
         "prompts": "0: Photo-real cinematic journey through an enormous luminous alien crystal tunnel, clear vanishing point, intricate blue bioluminescent crystals, atmospheric light, detailed natural surfaces.\n36: Photo-real cinematic journey into a futuristic iridescent coral city, illuminated geometric architecture, forward view and rich violet and teal light.",
         "frames": 48,
-        "width": 384,
-        "height": 224,
+        "width": 448,
+        "height": 256,
         "seed": 42,
         "control_after_generate": "fixed",
         "strength_schedule": "0:(0.62)",
@@ -1293,16 +1293,16 @@
       ],
       "widgets_values": [
         "iris rings",
-        384,
-        224,
+        448,
+        256,
         6,
         0.45,
         1
       ],
       "widgets_values_named": {
         "pattern": "iris rings",
-        "width": 384,
-        "height": 224,
+        "width": 448,
+        "height": 256,
         "density": 6,
         "speed": 0.45,
         "response": 1

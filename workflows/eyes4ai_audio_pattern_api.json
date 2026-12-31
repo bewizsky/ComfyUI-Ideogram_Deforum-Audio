@@ -93,8 +93,8 @@
         "11",
         2
       ],
-      "width": 384,
-      "height": 224,
+      "width": 448,
+      "height": 256,
       "seed": 42,
       "strength_schedule": "0:(0.62)",
       "diffusion_cadence": 4,
@@ -159,8 +159,8 @@
         0
       ],
       "pattern": "iris rings",
-      "width": 384,
-      "height": 224,
+      "width": 448,
+      "height": 256,
       "density": 6.0,
       "speed": 0.45,
       "response": 1.0

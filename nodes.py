@@ -277,8 +277,8 @@ class Eyes4AIDeforumAudioMotionPattern(io.ComfyNode):
             inputs=[
                 AUDIO_REACTIVITY.Input("control"),
                 io.Combo.Input("pattern", options=list(audio_pattern.MODES),default="iris rings"),
-                io.Int.Input("width",default=384,min=64,max=2048,step=16),
-                io.Int.Input("height",default=224,min=64,max=2048,step=16),
+                io.Int.Input("width",default=448,min=64,max=2048,step=16),
+                io.Int.Input("height",default=256,min=64,max=2048,step=16),
                 io.Float.Input("density",default=6.0,min=1.0,max=16.0,step=0.5),
                 io.Float.Input("speed",default=0.45,min=0.0,max=3.0,step=0.05),
                 io.Float.Input("response",default=1.0,min=0.0,max=2.0,step=0.05),
