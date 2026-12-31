@@ -15,7 +15,7 @@ from .ideogram_deforum.circle import circle
 from .ideogram_deforum.flight import fly
 from . import audio_reactivity as audio_fx
 from . import audio_motion_pattern as audio_pattern
-from . import beat_lock
+from . import beat_lock, beat_choreography
 
 EXAMPLE_PROMPTS = """0: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. A narrow path through a misty rainforest, giant mossy trees left and right, ferns, golden sunbeams.
 100: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. A vast crystal cavern, giant glowing amethyst and turquoise crystals growing from the walls left and right, wet black rock."""
@@ -263,7 +263,7 @@ class Eyes4AIDeforumAudioControl(io.ComfyNode):
             if not 2<=frames<=100000:raise ValueError("Derived audio duration is outside the supported frame range.")
         features=audio_fx.analyze(array[0],sample_rate,frames,fps,offset_seconds,attack_seconds,release_seconds)
         aligned=audio_fx.fit_audio(array,sample_rate,frames,fps,offset_seconds)
-        control=dict(features=features,fps=float(fps),motion=motion,evolution=evolution,detail=detail,enabled=enabled)
+        control=dict(features=features,fps=float(fps),motion=motion,evolution=evolution,detail=detail,enabled=enabled,offset_seconds=float(offset_seconds))
         return io.NodeOutput(control,{"waveform":torch.from_numpy(aligned),"sample_rate":sample_rate},int(frames),float(fps),
                              audio_fx.summary(features,sample_rate,frames,fps,offset_seconds))
 
@@ -317,3 +317,33 @@ class Eyes4AIDeforumBeatLockedMotion(io.ComfyNode):
         for i,img in enumerate(images):
             arr[i]=beat_lock.warp_frame(to_array(img),poses,i,glow)
         return io.NodeOutput(torch.from_numpy(arr).float()/255.)
+
+class Eyes4AIDeforumBeatChoreography(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(node_id="Eyes4AIDeforumBeatChoreography",display_name="Eyes4AI Beat Choreography",category="Ideogram Deforum",
+            description="Editable sound-driven zoom, lateral sweep, perspective tilt, roll, orbit and bounce. Use after Flight or on pre-rendered images; schedule cues in absolute audio seconds. Rigid per-frame motion never feeds back into the painting.",
+            inputs=[io.Image.Input("images"),AUDIO_REACTIVITY.Input("control"),
+                io.Combo.Input("mode",options=list(beat_choreography.MODES),default="sequence"),
+                io.String.Input("schedule",default=beat_choreography.DEFAULT_SEQUENCE,multiline=True,tooltip="0:punch,6:sweep,12:tilt,... absolute seconds. Select a fixed mode to ignore this."),
+                io.Float.Input("intensity",default=1.,min=0.,max=2.,step=.05),
+                io.Float.Input("zoom_amount",default=.16,min=0.,max=.30,step=.01),
+                io.Float.Input("pan_amount",default=.065,min=0.,max=.15,step=.005),
+                io.Float.Input("roll_degrees",default=7.,min=0.,max=15.,step=.5),
+                io.Float.Input("tilt_amount",default=.055,min=0.,max=.15,step=.005),
+                io.Float.Input("sway",default=.28,min=0.,max=1.,step=.01),
+                io.Float.Input("decay",default=.19,min=.04,max=.6,step=.01),
+                io.Float.Input("min_gap",default=.22,min=.1,max=.7,step=.01),
+                io.Float.Input("glow",default=.045,min=0.,max=.20,step=.005),
+                io.Boolean.Input("safe_overscan",default=True,tooltip="Automatically zoom enough to prevent visible mirrored borders during camera movements.")],
+            outputs=[io.Image.Output(display_name="choreographed_images"),io.String.Output(display_name="motion_summary")])
+    @classmethod
+    def execute(cls,images,control,mode,schedule,intensity,zoom_amount,pan_amount,roll_degrees,tilt_amount,sway,decay,min_gap,glow,safe_overscan):
+        features=control["features"]
+        if len(features["onset"])!=len(images):raise ValueError("Image count and AUDIO control frames must match")
+        if not control.get("enabled",True) or intensity==0:return io.NodeOutput(images,"Disabled")
+        poses=beat_choreography.choreography(features,control["fps"],mode,schedule,control.get("offset_seconds",0.),intensity,decay,min_gap,zoom_amount,pan_amount,roll_degrees,tilt_amount,sway)
+        arr=np.empty((len(images),images.shape[1],images.shape[2],3),dtype=np.uint8)
+        for i,img in enumerate(images):arr[i]=beat_choreography.render_frame(to_array(img),poses,i,glow,safe_overscan)
+        summary=dict(modes=list(dict.fromkeys(poses["mode"].tolist())),accents=int(np.count_nonzero(poses["accents"])),peak_roll=float(np.max(np.abs(poses["roll"]))),peak_pan=float(np.max(np.abs(poses["x"]))),zoom=[float(np.min(poses["zoom"])),float(np.max(poses["zoom"]))])
+        return io.NodeOutput(torch.from_numpy(arr).float()/255.,json.dumps(summary))

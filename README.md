@@ -152,3 +152,14 @@ The original hybrid optical-flow examples remain available. For image fidelity o
 Validation: 13 original audio/pattern unit tests, 3 beat-lock unit tests, and 1 source-lock test on the real upstream flight with a deterministic test painter. A real free Kaggle T4 session rendered two 108-frame 576×320, 24 fps, 4.5-second clips using 12 steps, cadence 4 and DIS Medium. The city test took 126.41 s and the opening test 75.09 s (warm process/model differences mean these are not comparable speed benchmarks). Source lock is a deliberate blend, not a claim of perfect identity; the rhythmic affine motion is performed on the real generated frames in the ComfyUI graph.
 
 Credit: SyntaxDiffusion's ideogram-deforum and Purz's ComfyUI wrapper supplied the underlying Deforum implementation. Thank Purz for the ladder.
+
+### Beat Choreography: editable, changing animation
+
+Use **Eyes4AI Beat Choreography** instead of the first Beat-Locked Motion node, or feed any already rendered frame batch into it and connect matching Eyes4AI Deforum Audio Control. The original node is unchanged.
+
+- Seven motion modes: **punch** (bass/transient zoom), **sweep** (alternating lateral pans), **tilt** (perspective pitch/yaw), **rotate** (alternating roll), **pullback** (zoom out from a closer framing on accents), **orbit** (camera-like planar perspective, not a reconstructed 3D scene), and **bounce** (vertical rhythmic motion). **locked** gives another baseline. **sequence** changes modes over absolute audio time.
+- Editable cue list: `0:punch,6:sweep,12:tilt,18:rotate,24:pullback,30:bounce,36:orbit`. Each cue begins at its time in the audio; edit freely, or choose a fixed mode. The default goes through 15 six-second cues.
+- Intensity, zoom amount, pan amount, roll degrees, perspective tilt amount, between-beat sway, decay, accent gap, glow and overscan are editable. Bass/mid/treble and real onsets shape independent frame transforms. Lower the amounts for faces or sharp compositions.
+- Safe overscan expands the source just enough to avoid exposed corners, while retaining an independently rendered image for every frame. The requested zoom values may differ from the safe crop. This is **2D/perspective camera choreography**, not object rigging or 3D reconstruction.
+- Example GUI `workflows/eyes4ai_beat_choreography.json` and API `workflows/eyes4ai_beat_choreography_api.json`. Use your own audio and source image. Example parameters are made for visible accents; reduce intensity if you prefer subtler motion.
+- Five focused unit tests verify mode changes, schedule validation, measurable motion differences, silence and safe edge coverage. Existing 17 audio/beat/reference lock tests continue to pass.
