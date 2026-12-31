@@ -15,13 +15,14 @@ from .ideogram_deforum.circle import circle
 from .ideogram_deforum.flight import fly
 from . import audio_reactivity as audio_fx
 from . import audio_motion_pattern as audio_pattern
+from . import beat_lock
 
 EXAMPLE_PROMPTS = """0: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. A narrow path through a misty rainforest, giant mossy trees left and right, ferns, golden sunbeams.
 100: Photograph from a camera flying forward, wide angle, deep perspective towards the middle of the picture, razor sharp, richly detailed, deep colours, cinematic light. A vast crystal cavern, giant glowing amethyst and turquoise crystals growing from the walls left and right, wet black rock."""
 
 ADVANCED_DEFAULTS = {"travel": 36, "travel_strength": 0.35, "steps": 12, "noise_schedule": "0:(0.065)", "color_amount": "0:(0.6)", "loop": 0,
                      "seed_behavior": "iter", "contrast_schedule": "0:(1.0)", "amount_schedule": "0:(0.1)", "sigma_schedule": "0:(1.0)",
-                     "color_coherence": "LAB", "palettes": "travel", "hybrid_flow_method": "DIS Medium"}
+                     "color_coherence": "LAB", "palettes": "travel", "hybrid_flow_method": "DIS Medium", "reference_lock": 0.0}
 CAMERA_DEFAULTS = {"animation_mode": "3D", "translation_x": "0:(0)", "translation_y": "0:(0)", "translation_z": "0:(6)", "rotation_3d_x": "0:(0)",
                    "rotation_3d_y": "0:(0)", "rotation_3d_z": "0:(0.4*cos(t/60))", "zoom": "0:(1)", "angle": "0:(0)", "transform_center_x": "0:(0.5)",
                    "transform_center_y": "0:(0.5)", "fov_schedule": "0:(70)", "steer": "0:(0)", "border": "reflect"}
@@ -158,6 +159,7 @@ class IdeogramDeforumSettings(io.ComfyNode):
             inputs=[
                 SETTINGS.Input("settings", optional=True, tooltip="Another Settings node, to split them up. This node's changed fields win."),
                 io.Int.Input("steps", default=12, min=4, max=40, optional=True, tooltip="12 looks real, 7 is faster and slowly turns things into cartoons."),
+                io.Float.Input("reference_lock",default=0.0,min=0.0,max=1.0,step=0.05,optional=True,tooltip="Mix the original shot reference into each repaint to prevent cumulative drift. Pair with Beat-Locked Motion after Flight."),
                 io.Int.Input("travel", default=36, min=0, max=1000, optional=True, tooltip="How many frames before its key a prompt starts to come in."),
                 io.Float.Input("travel_strength", default=0.35, min=0.0, max=1.0, step=0.01, optional=True, tooltip="With one strength for the whole flight, it is lowered to this while a new prompt comes in, so a place can let go."),
                 io.String.Input("noise_schedule", default="0:(0.065)", optional=True, tooltip="Noise added before each repaint; the model turns it into detail."),
@@ -292,3 +294,26 @@ class Eyes4AIDeforumAudioMotionPattern(io.ComfyNode):
             features={k:np.zeros_like(v) for k,v in features.items()}
         frames=audio_pattern.pattern_frames(features,control["fps"],width,height,pattern,density,speed,response)
         return io.NodeOutput(torch.from_numpy(frames))
+
+class Eyes4AIDeforumBeatLockedMotion(io.ComfyNode):
+    @classmethod
+    def define_schema(cls) -> io.Schema:
+        return io.Schema(node_id="Eyes4AIDeforumBeatLockedMotion",
+            display_name="Eyes4AI Beat-Locked Motion",category="Ideogram Deforum",
+            description="Apply bounded rhythmic camera poses to actual generated Flight frames. Accents attack on the beat and spring back; no recursive warp.",
+            inputs=[io.Image.Input("images"),AUDIO_REACTIVITY.Input("control"),
+                io.Float.Input("intensity",default=1.0,min=0.0,max=2.0,step=0.05),
+                io.Float.Input("decay",default=.16,min=.025,max=.5,step=.01),
+                io.Float.Input("min_gap",default=.25,min=.1,max=.7,step=.01),
+                io.Float.Input("glow",default=.08,min=0.,max=.3,step=.01)],
+            outputs=[io.Image.Output(display_name="beat_locked_images")])
+    @classmethod
+    def execute(cls,images,control,intensity,decay,min_gap,glow):
+        features=control["features"]
+        if len(features["onset"])!=len(images):raise ValueError("Flight frames and audio control must match")
+        if not control.get("enabled",True) or intensity==0:return io.NodeOutput(images)
+        poses=beat_lock.camera_motion(features,control["fps"],intensity,decay,min_gap)
+        arr=np.empty((len(images),images.shape[1],images.shape[2],3),dtype=np.uint8)
+        for i,img in enumerate(images):
+            arr[i]=beat_lock.warp_frame(to_array(img),poses,i,glow)
+        return io.NodeOutput(torch.from_numpy(arr).float()/255.)

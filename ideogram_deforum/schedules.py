@@ -19,7 +19,7 @@ DEFAULTS = dict(
     noise_type="perlin", color_coherence="LAB", diffusion_cadence=2, seed_behavior="iter", border="reflect", steps=12, prompts={0: ""},
     optical_flow_cadence="None", hybrid_motion="None", hybrid_flow_method="DIS Medium", video_init_path="",
     # not in Deforum
-    steer="0:(0)", travel=36, travel_strength=0.35, palettes="travel", color_amount="0:(0.6)", margin="auto", reveal=48, torn=0.012, loop=0)
+    steer="0:(0)", travel=36, travel_strength=0.35, palettes="travel", color_amount="0:(0.6)", margin="auto", reveal=48, torn=0.012, loop=0, reference_lock=0.0)
 NUMBERS = ("W", "H", "fps", "max_frames", "seed", "steps", "diffusion_cadence", "loop", "reveal", "torn")
 CURVES = [name for name, value in DEFAULTS.items() if isinstance(value, str) and value.startswith("0:(")]
 

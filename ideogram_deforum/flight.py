@@ -29,6 +29,8 @@ def fly(model, settings, depth=None, first=None, stills=None, begin=0, before=No
         painted = cv2.copyMakeBorder(np.ones((s["H"], s["W"]), np.float32), top, bottom, left, right, cv2.BORDER_CONSTANT, value=0)
     if before is not None:
         shown = with_margins(before)
+    reference_lock = float(np.clip(s.get("reference_lock", 0.0), 0.0, 1.0))
+    reference = with_margins(first) if first is not None and reference_lock else None
 
     def move(t, view):
         if three:
@@ -52,11 +54,16 @@ def fly(model, settings, depth=None, first=None, stills=None, begin=0, before=No
             step = move(start, shown)
             painted, old = step.painted(painted), step.picture(old) if old is not None else None
             x = recolour(step.picture(shown), start)
+            if reference is not None:
+                x = picture.to_bytes((1-reference_lock)*x.astype(np.float32)+reference_lock*reference.astype(np.float32))
             x = picture.to_bytes(x * curves["contrast_schedule"][start])
             x = picture.sharpen(x, curves["amount_schedule"][start], curves["sigma_schedule"][start])
             x = picture.add_noise(x, curves["noise_schedule"][start], seed, s["noise_type"])
             unknown = 1 - painted if needs_inventing(1 - painted, seen, (left, right, top, bottom), s) else None
             new = recolour(model.repaint(x, prompts, w, h, schedules.start_time(curves["strength_schedule"][start]), s["steps"], seed, unknown), start)
+            if reference is not None:
+                share=.70*reference_lock
+                new = picture.to_bytes((1-share)*new.astype(np.float32)+share*reference.astype(np.float32))
             if unknown is not None:
                 painted[:] = 1
         if colours is None and s["color_coherence"] != "None":

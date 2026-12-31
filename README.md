@@ -137,3 +137,18 @@ Not yet here: the `--large` 1088x1920 repaint and resuming a flight.
 ## Licence
 
 MIT. `ideogram_deforum/` is © SyntaxDiffusion, MIT, see `ideogram_deforum/LICENSE`. Ideogram 4.6's weights have their own licence.
+
+## Reference-locked, beat-synchronized scenes
+
+The original hybrid optical-flow examples remain available. For image fidelity over a long music video, use the separate **Eyes4AI Beat-Locked Motion** workflow (`workflows/eyes4ai_beat_locked.json`, API equivalent `workflows/eyes4ai_beat_locked_api.json`). It preserves the generated subject by preventing cumulative camera warp. It does not replace or remove Purz's original motion-video feature.
+
+- Add your own legal image to `Load Image` and your own audio to `Load Audio`.
+- Use one source-specific prompt per shot. Reference Lock in **Ideogram Deforum Settings** mixes the original image back into each repaint. A value of 0 disables it; the example uses 0.85 with strength 0.98, 12 steps and a low noise schedule.
+- Retain cadence 4 with DIS Medium optical flow between diffusion repaints. Do not connect the cumulative motion-video mask for this mode.
+- Connect the Flight's frames and Audio Control's control output to **Eyes4AI Beat-Locked Motion**, and its output frames to Create Video. It selects transients from measured audio, changes the absolute zoom, pan, roll and light accents sharply at each onset, then returns toward neutral. Motion transforms are independent per output frame, rather than feeding warped frames back into the model. Intensity, decay, minimum accent gap and glow are adjustable.
+- For a music video, generate short source-seeded shots. Use audio offsets to maintain the original soundtrack timeline and cut on beat boundaries when appropriate. Do not assume the node supports resumable diffusion.
+- Preserve your original assets and use separately authorized soundtracks. The public examples contain no private media.
+
+Validation: 13 original audio/pattern unit tests, 3 beat-lock unit tests, and 1 source-lock test on the real upstream flight with a deterministic test painter. A real free Kaggle T4 session rendered two 108-frame 576×320, 24 fps, 4.5-second clips using 12 steps, cadence 4 and DIS Medium. The city test took 126.41 s and the opening test 75.09 s (warm process/model differences mean these are not comparable speed benchmarks). Source lock is a deliberate blend, not a claim of perfect identity; the rhythmic affine motion is performed on the real generated frames in the ComfyUI graph.
+
+Credit: SyntaxDiffusion's ideogram-deforum and Purz's ComfyUI wrapper supplied the underlying Deforum implementation. Thank Purz for the ladder.
